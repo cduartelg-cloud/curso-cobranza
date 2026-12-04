@@ -1,1 +1,41 @@
-<html><body><h1>Evaluacion</h1></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluacion | Curso Cobranza</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Evaluacion</h1>
+    <p id="evaluacion-bienvenida"></p>
+    <p>Responde las tres preguntas. Necesitas al menos dos respuestas correctas para aprobar.</p>
+    <form id="evaluacion-form">
+      <fieldset data-correct="organizar">
+        <legend>1. ¿Que debes hacer antes de contactar al cliente?</legend>
+        <label><input type="radio" name="preparacion" value="organizar" required> Revisar la cuenta y definir el objetivo del contacto.</label>
+        <label><input type="radio" name="preparacion" value="improvisar" required> Llamar sin revisar la informacion disponible.</label>
+      </fieldset>
+
+      <fieldset data-correct="escuchar">
+        <legend>2. ¿Que ayuda a lograr una comunicacion efectiva?</legend>
+        <label><input type="radio" name="comunicacion" value="escuchar" required> Escuchar al cliente, explicar el saldo y acordar una solucion.</label>
+        <label><input type="radio" name="comunicacion" value="presionar" required> Presionar al cliente sin escuchar su situacion.</label>
+      </fieldset>
+
+      <fieldset data-correct="registrar">
+        <legend>3. ¿Que debes hacer despues de acordar un compromiso?</legend>
+        <label><input type="radio" name="seguimiento" value="registrar" required> Registrar el compromiso y confirmar los siguientes pasos.</label>
+        <label><input type="radio" name="seguimiento" value="omitir" required> Dar por terminado el contacto sin dejar registro.</label>
+      </fieldset>
+
+      <button type="submit">Revisar respuestas</button>
+    </form>
+    <p id="resultado-evaluacion" class="result" role="status" aria-live="polite"></p>
+    <p><a href="curso.html">Volver a la capacitacion</a></p>
+    <p><a href="index.html">Volver al inicio</a></p>
+  </main>
+</body>
+</html>
