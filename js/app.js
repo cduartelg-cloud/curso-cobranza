@@ -1,5 +1,6 @@
 const form = document.querySelector("#registro-form");
 const bienvenida = document.querySelector("#bienvenida");
+const grupoParticipante = document.querySelector("#grupo-participante");
 const evaluacionForm = document.querySelector("#evaluacion-form");
 const evaluacionBienvenida = document.querySelector("#evaluacion-bienvenida");
 
@@ -7,7 +8,10 @@ if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const nombre = form.elements.namedItem("nombre").value.trim();
+    const grupo = form.elements.namedItem("grupo").value.trim();
     sessionStorage.setItem("curso-cobranza-nombre", nombre);
+    sessionStorage.setItem("curso-cobranza-grupo", grupo);
+    sessionStorage.setItem("curso-cobranza-fecha-registro", new Date().toISOString());
     window.location.assign("curso.html");
   });
 }
@@ -18,6 +22,19 @@ if (bienvenida) {
 
   if (nombre) {
     bienvenida.textContent = `Bienvenido, ${nombre}. Tu capacitacion ha comenzado.`;
+  }
+
+  const grupo = sessionStorage.getItem("curso-cobranza-grupo");
+  if (grupo && grupoParticipante) {
+    grupoParticipante.textContent = `Grupo: ${grupo}`;
+    grupoParticipante.hidden = false;
+  }
+
+  const fechaRegistro = sessionStorage.getItem("curso-cobranza-fecha-registro");
+  const fechaElemento = document.querySelector("#fecha-registro");
+  if (fechaRegistro && fechaElemento) {
+    fechaElemento.textContent = `Fecha de registro: ${new Date(fechaRegistro).toLocaleDateString("es")}`;
+    fechaElemento.hidden = false;
   }
 }
 
