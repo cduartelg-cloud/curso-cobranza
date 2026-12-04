@@ -1,1 +1,23 @@
-<html><body><h1>Registro</h1></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro | Curso Cobranza</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Registro</h1>
+    <p>Completa tus datos para comenzar la capacitacion.</p>
+    <form id="registro-form" action="curso.html" method="get">
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" pattern=".*\S.*" required>
+      <button type="submit">Comenzar el curso</button>
+    </form>
+    <p>Tus datos se conservan solo durante esta sesion del navegador.</p>
+    <p><a href="index.html">Volver al inicio</a></p>
+  </main>
+</body>
+</html>
